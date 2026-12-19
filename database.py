@@ -3,16 +3,14 @@ import os
 
 ARQUIVO = "contatos.json"
 
-if not os.path.exists(ARQUIVO):
-    with open(ARQUIVO, "w") as f:
-        json.dump([], f)
-
 
 def ler_contatos():
-    with open(ARQUIVO, "r") as f:
+    if not os.path.exists(ARQUIVO):
+        return []
+    with open(ARQUIVO, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def salvar_contatos(contatos):
-    with open(ARQUIVO, "w") as f:
-        json.dump(contatos, f, indent=4)
+    with open(ARQUIVO, "w", encoding="utf-8") as f:
+        json.dump(contatos, f, indent=4, ensure_ascii=False)
