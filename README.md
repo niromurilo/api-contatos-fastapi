@@ -20,18 +20,22 @@ O projeto permite realizar operações completas de CRUD (criar, listar, atualiz
 * Listagem de contatos
 * Atualização de dados
 * Remoção de contatos
-* Validação de email
+* Busca de um contato pelo id
+* Validação de e-mail e de nome (não aceita nome em branco)
+* E-mail único (não diferencia maiúsculas de minúsculas)
+* Testes automatizados com pytest e CI no GitHub Actions
 
 ---
 
 ## 🔗 Endpoints
 
-| Método | Rota           | Descrição               |
-| ------ | -------------- | ----------------------- |
-| GET    | /contatos      | Lista todos os contatos |
-| POST   | /contatos      | Cria um novo contato    |
-| PUT    | /contatos/{id} | Atualiza um contato     |
-| DELETE | /contatos/{id} | Remove um contato       |
+| Método | Rota           | Descrição                 | Respostas |
+| ------ | -------------- | ------------------------- | --------- |
+| GET    | /contatos      | Lista todos os contatos   | 200 |
+| GET    | /contatos/{id} | Busca um contato          | 200, 404 |
+| POST   | /contatos      | Cria um novo contato      | 201, 409 (e-mail já usado), 422 (dados inválidos) |
+| PUT    | /contatos/{id} | Atualiza um contato       | 200, 404, 409, 422 |
+| DELETE | /contatos/{id} | Remove um contato         | 204 (sem corpo), 404 |
 
 ---
 
@@ -52,9 +56,10 @@ POST /contatos
 
 ## 📤 Exemplo de resposta
 
+`201 Created`
+
 ```json
 {
-  "status": "sucesso",
   "mensagem": "Contato adicionado",
   "contato": {
     "id": 1,
@@ -81,6 +86,18 @@ uvicorn main:app --reload
 
 Acesse a documentação interativa em:
 http://127.0.0.1:8000/docs
+
+Os contatos ficam salvos no arquivo `contatos.json`, criado na primeira gravação.
+
+---
+
+## 🧪 Testes
+
+```bash
+pytest -q
+```
+
+Cada teste usa um arquivo de contatos próprio e temporário, então os testes não mexem nos seus dados.
 
 ---
 
